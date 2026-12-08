@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER SECURITY TERMINAL</title>
+
+<style>
+* {box-sizing:border-box}
+
+body {
+ margin:0;
+ padding:15px;
+ background:#020202;
+ color:#00ff55;
+ font-family:Consolas,monospace;
+ overflow-x:hidden;
+}
+
+canvas {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ opacity:.3;
+ pointer-events:none;
+}
+
+main {
+ position:relative;
+ z-index:2;
+}
+
+.header {
+ text-align:center;
+ color:red;
+ font-size:24px;
+ font-weight:bold;
+ text-shadow:0 0 15px red;
+ animation:blink .7s infinite;
+}
+
+.status {
+ color:red;
+ border:1px solid red;
+ padding:10px;
+ text-align:center;
+ margin:15px 0;
+ background:#220000;
+}
+
+#terminal {
+ font-size:13px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.red {color:#ff2222}
+.yellow {color:yellow}
+.white {color:white}
+
+.progress {
+ height:13px;
+ background:#222;
+ border:1px solid #00ff55;
+ margin:15px 0;
+}
+
+#bar {
+ width:0%;
+ height:100%;
+ background:#00ff55;
+ box-shadow:0 0 15px #00ff55;
+ transition:width .1s;
+}
+
+#percent {
+ text-align:right;
+ color:white;
+}
+
+#finish {
+ display:none;
+ text-align:center;
+ margin-top:100px;
+}
+
+#finish h1 {
+ color:red;
+ font-size:36px;
+ text-shadow:0 0 20px red;
+ animation:blink .4s infinite;
+}
+
+#finish p {
+ color:white;
+ font-size:17px;
+}
+
+@keyframes blink {
+ 50% {opacity:.25}
+}
+
+@keyframes shake {
+ 0% {transform:translate(0)}
+ 25% {transform:translate(2px,-2px)}
+ 50% {transform:translate(-2px,2px)}
+ 75% {transform:translate(2px,2px)}
+ 100% {transform:translate(0)}
+}
+
+.shake {
+ animation:shake .15s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<main>
+
+<div class="header">⚠ CYBER SECURITY ALERT ⚠</div>
+
+<div class="status">
+CRITICAL SECURITY EVENT DETECTED
+</div>
+
+<p class="white">REMOTE SYSTEM DIAGNOSTICS</p>
+<hr>
+
+<div id="terminal"></div>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<div id="percent">0%</div>
+
+<div id="finish">
+<h1>⚠ SYSTEM COMPROMISED ⚠</h1>
+<p>UNAUTHORIZED ACCESS DETECTED</p>
+<p>DEVICE SECURITY STATUS: CRITICAL</p>
+<p class="red">ALL SIMULATED OPERATIONS COMPLETED</p>
+<h2 style="color:#00ff55">YOU HAVE BEEN HACKED!</h2>
+<p style="color:yellow">AS hack 😈</p>
+</div>
+
+</main>
+
+<script>
+
+// MATRIX EFFECT
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+let drops=[];
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ drops=Array(Math.ceil(canvas.width/9))
+ .fill(0).map(()=>Math.random()*-100);
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+setInterval(()=>{
+ ctx.fillStyle="rgba(0,0,0,.08)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#00ff55";
+ ctx.font="15px monospace";
+
+ drops.forEach((y,i)=>{
+ ctx.fillText(Math.random()>.5?"1":"0",i*9,y*14);
+ drops[i]+=2.5;
+ if(y*14>canvas.height && Math.random()>.93)
+ drops[i]=0;
+ });
+},20);
+
+
+// 600 TERMINAL MESSAGES
+
+const actions = [
+"INITIALIZING VIRTUAL CYBER ENVIRONMENT",
+"LOADING SECURITY MODULES",
+"SCANNING VIRTUAL NETWORK",
+"ANALYZING SYSTEM ARCHITECTURE",
+"CHECKING FIREWALL STATUS",
+"GENERATING VIRTUAL ENCRYPTION KEY",
+"ANALYZING SIMULATED IP ADDRESS",
+"CHECKING ADMINISTRATOR PERMISSIONS",
+"RUNNING SECURITY DIAGNOSTICS",
+"ANALYZING VIRTUAL DATABASE",
+"CHECKING NETWORK CONNECTION",
+"INITIALIZING SECURITY PROTOCOL",
+"RUNNING VIRTUAL SYSTEM SCAN",
+"CHECKING ACCESS PERMISSIONS",
+"ANALYZING SIMULATED SYSTEM FILES",
+"GENERATING SECURITY REPORT",
+"CHECKING VIRTUAL ACCESS LOGS",
+"ANALYZING ENCRYPTION STATUS",
+"RUNNING FINAL DIAGNOSTICS",
+"SIMULATING SYSTEM ACCESS",
+"CHECKING VIRTUAL SERVER STATUS",
+"ANALYZING CONNECTION SECURITY",
+"VERIFYING SIMULATED ACCESS",
+"LOADING VIRTUAL NETWORK MODULE",
+"CHECKING SYSTEM INTEGRITY",
+"RUNNING ENCRYPTION SIMULATION",
+"ANALYZING SECURITY PARAMETERS",
+"VERIFYING VIRTUAL AUTHENTICATION",
+"CHECKING SIMULATED DATABASE",
+"FINALIZING SECURITY ANALYSIS"
+];
+
+const statuses = [
+"PROCESS STARTED",
+"ANALYSIS COMPLETE",
+"WARNING DETECTED",
+"ACCESS GRANTED",
+"SIMULATION ACTIVE",
+"CHECK COMPLETE",
+"VIRTUAL SCAN COMPLETE",
+"SECURITY ALERT",
+"PROCESSING DATA",
+"DIAGNOSTIC PASSED"
+];
+
+const messages=[];
+
+for(let i=1;i<=600;i++){
+
+ const action=actions[(i-1)%actions.length];
+ const status=statuses[(i-1)%statuses.length];
+
+ messages.push(
+ "["+String(i).padStart(3,"0")+"] "+
+ action+" ... "+status
+ );
+}
+
+
+// TERMINAL ANIMATION
+
+let i=0;
+
+function run(){
+
+ if(i<messages.length){
+
+  const line=document.createElement("div");
+  line.textContent="> "+messages[i];
+
+  if(messages[i].includes("WARNING") ||
+     messages[i].includes("ALERT")){
+   line.className="red";
+  }
+  else if(messages[i].includes("GRANTED")){
+   line.className="yellow";
+  }
+  else{
+   line.className="white";
+  }
+
+  document.getElementById("terminal")
+  .appendChild(line);
+
+  let progress=Math.round(
+   (i+1)/messages.length*100
+  );
+
+  document.getElementById("bar")
+  .style.width=progress+"%";
+
+  document.getElementById("percent")
+  .textContent=progress+"%";
+
+  i++;
+
+  window.scrollTo(0,document.body.scrollHeight);
+
+  setTimeout(run,35);
+
+ } else {
+
+  setTimeout(()=>{
+
+   document.getElementById("terminal")
+   .style.display="none";
+
+   document.querySelector(".header")
+   .style.display="none";
+
+   document.querySelector(".status")
+   .style.display="none";
+
+   document.querySelector("#finish")
+   .style.display="block";
+
+   document.body.classList.add("shake");
+
+   window.scrollTo(0,0);
+
+  },1000);
+
+ }
+}
+
+run();
+
+</script>
+
+</body>
+</html>
